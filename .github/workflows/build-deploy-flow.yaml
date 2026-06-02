@@ -1,0 +1,39 @@
+name: Build Deploy Flow
+
+on:
+  workflow_dispatch:
+    inputs:
+      ambiente:
+        description: "Ambiente a desplegar"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - qa
+          - prd
+      nombre:
+        description: "Nombre de la aplicación"
+        required: true
+        default: "mi-app"
+        type: string
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Construir aplicación
+        run: echo "Construyendo app ${{ github.event.inputs.nombre }}"
+      - name: App construida
+        run: echo "App ${{ github.event.inputs.nombre }} construida"
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - name: Desplegar en ambiente
+        run: echo "Desplegando en ambiente ${{ github.event.inputs.ambiente }}"
+      - name: Despliegue completado
+        run: echo "Aplicación ${{ github.event.inputs.nombre }} desplegada en ${{ github.event.inputs.ambiente }}"
